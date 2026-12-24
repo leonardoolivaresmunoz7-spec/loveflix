@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOVEFLIX • Nuestra Historia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos/estilos.css">
+
+</head>
+<body>
+
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- PANTALLA 1: INTRO LOVEFLIX -->
+  <section class="intro-screen" id="introScreen" aria-label="Intro Loveflix">
+    <div class="intro-stack">
+      <div class="intro-logo" id="introLogo">LOVEFLIX</div>
+      <div class="intro-loader-wrap" id="introLoaderWrap" aria-label="Cargando perfiles">
+        <div class="intro-loader"></div>
+      </div>
+    </div>
+    <button class="intro-skip" id="skipIntroBtn" type="button">Saltar intro →</button>
+  </section>
+
+  <!-- PANTALLA DE CARGA REUTILIZABLE (PANTALLA NEGRA + CIRCULITO) -->
+  <div class="loading-screen hidden" id="loadingScreen" aria-live="polite">
+    <div class="intro-loader"></div>
+    <span class="loading-label" id="loadingLabel">Cargando...</span>
+  </div>
+
+  <!-- PANTALLA 2: SELECTOR DE 2 USUARIOS -->
+  <section class="profiles-screen hidden" id="profilesScreen" aria-label="Selector de perfiles">
+    <div class="profiles-brand">LOVEFLIX</div>
+    <h1 class="profiles-title">¿Quién está viendo?</h1>
+
+    <div class="profiles-grid">
+      <button class="profile-card allowed" id="profileNosotros" type="button">
+        <div class="profile-avatar avatar-nosotros">
+          <span>💜</span>
+        </div>
+        <span class="profile-name">Nosotros</span>
+      </button>
+
+      <button class="profile-card locked" id="profileOtros" type="button">
+        <div class="profile-avatar avatar-otros">
+          <span>🔒</span>
+        </div>
+        <span class="profile-name">Otros</span>
+      </button>
+    </div>
+
+    <p class="profiles-msg" id="profilesMsg" aria-live="polite"></p>
+  </section>
+
+  <!-- PANTALLA 3: EXPLORADOR DE SERIES (EDITA AQUÍ LOS data-img) -->
+  <section class="browse-screen hidden" id="browseScreen" aria-label="Elegir serie">
+    <nav class="browse-nav">
+      <div class="nav-left">
+        <span class="logo">LOVEFLIX</span>
+        <div class="browse-links">
+          <span class="active">Inicio</span>
+          <span>Series</span>
+          <span>K-Dramas</span>
+          <span>Borahae</span>
+          <span>Mi lista</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button id="browseProfileBtn" class="btn-chip" type="button">👤 Nosotros</button>
+        <button id="browseOceanBtn" class="btn-chip" type="button">💜 Modo Borahae</button>
+      </div>
+    </nav>
+
+    <div class="browse-toast" id="browseToast" aria-live="polite"></div>
+
+    <main class="browse-rows" id="browseRows">
+      <!-- Fila 1 -->
+      <section class="browse-row-block">
+        <h2 class="browse-row-title">Seguir viendo</h2>
+        <div class="browse-rail">
+          <button type="button" class="show-card" data-title="EL HADA DE LAS PESAS" data-unlocked="false" data-img="imagenes/hada.jpg" style="--card-bg: linear-gradient(135deg, #1e293b, #0f172a);">
+            <span class="show-lock">🔒</span>
+            <div class="show-content">
+              <div class="show-title">EL HADA DE LAS PESAS</div>
+              <div class="show-sub">Bloqueado</div>
+            </div>
+          </button>
+
+          <button type="button" class="show-card" data-title="SI LA VIDA TE DA MANDARINAS" data-unlocked="false" data-img="imagenes/mandarina.jpg" style="--card-bg: linear-gradient(135deg, #312e81, #1e1b4b);">
+            <span class="show-lock">🔒</span>
+            <div class="show-content">
+              <div class="show-title">SI LA VIDA TE DA MANDARINAS</div>
+              <div class="show-sub">Bloqueado</div>
+            </div>
+          </button>
+
+          <button type="button" class="show-card" data-title="BOYS OVER FLOWERS" data-unlocked="false" data-img="imagenes/boys.jpg" style="--card-bg: linear-gradient(135deg, #451a03, #1c1917);">
+            <span class="show-lock">🔒</span>
+            <div class="show-content">
+              <div class="show-title">BOYS OVER FLOWERS</div>
+              <div class="show-sub">Bloqueado</div>
+            </div>
+          </button>
+
+          <button type="button" class="show-card" data-title="LOVE ALARM" data-unlocked="false" data-img="imagenes/alarm.jpg" style="--card-bg: linear-gradient(135deg, #581c87, #1e1b4b);">
+            <span class="show-lock">🔒</span>
+            <div class="show-content">
+              <div class="show-title">LOVE ALARM</div>
+              <div class="show-sub">Bloqueado</div>
+            </div>
+          </button>
+
+          <button type="button" class="show-card" data-title="EL ZORRO DE LAS NUEVE COLAS" data-unlocked="false" data-img="imagenes/zorro.jpg" style="--card-bg: linear-gradient(135deg, #0f766e, #111827);">
+            <span class="show-lock">🔒</span>
+            <div class="show-content">
+              <div class="show-title">EL ZORRO DE NUEVE COLAS</div>
+              <div class="show-sub">Bloqueado</div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Fila 2 (NUESTRA HISTORIA en el medio) -->
+      <section class="browse-row-block">
+        <h2 class="browse-row-title">Recomendados para ti</h2>
+        <div class="browse-rail">
+          <button type="button" class="show-card" data-title="BELLEZA VERDADERA" data-unlocked="false" data-img="imagenes/fea.jpg" style="--card-bg: linear-gradient(135deg, #3f3f46, #18181b);">
+            <span class="show-lock">🔒</span>
+            <div class="show-content">
+              <div class="show-title">BELLEZA VERDADERA</div>
+              <div class="show-sub">Bloqueado</div>
+            </div>
+          </button>
+
+          <button type="button" class="show-card" data-title="ALQUIMIA DE ALMAS" data-unlocked="false" data-img="imagenes/almas.jpg" style="--card-bg: linear-gradient(135deg, #4c1d95, #18181b);">
+            <span class="show-lock">🔒</span>
+            <div class="show-content">
+              <div class="show-title">ALQUIMIA DE ALMAS</div>
+              <div class="show-sub">Bloqueado</div>
+            </div>
+          </button>
+
+          <button type="button" class="show-card featured" data-title="NUESTRA HISTORIA" data-unlocked="true" data-img="imagenes/nosotros.jpg" style="--card-bg: linear-gradient(135deg, #991b1b, #4c1d95);">
+            <span class="show-badge">L • NUESTRA HISTORIA</span>
+            <div class="show-content">
+              <div class="show-title">NUESTRA HISTORIA</div>
+              <div class="show-sub">18 capítulos • Disponible</div>
+            </div>
+          </button>
+
+          <button type="button" class="show-card" data-title="LA REINA DE LAS LÁGRIMAS" data-unlocked="false" data-img="imagenes/reina.jpg" style="--card-bg: linear-gradient(135deg, #7c2d12, #18181b);">
+            <span class="show-lock">🔒</span>
+            <div class="show-content">
+              <div class="show-title">LA REINA DE LAS LÁGRIMAS</div>
+              <div class="show-sub">Bloqueado</div>
+            </div>
+          </button>
+
+          <button type="button" class="show-card" data-title="LA EMPERATRIZ DIVORCIADA" data-unlocked="false" data-img="imagenes/emperatriz.jpg" style="--card-bg: linear-gradient(135deg, #1d4ed8, #0f172a);">
+            <span class="show-lock">🔒</span>
+            <div class="show-content">
+              <div class="show-title">LA EMPERATRIZ DIVORCIADA</div>
+              <div class="show-sub">Bloqueado</div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Fila 3 -->
+      <section class="browse-row-block">
+        <h2 class="browse-row-title">Volver a ver</h2>
+        <div class="browse-rail">
+          <button type="button" class="show-card" data-title="VEINTICINCO, VEINTIUNO" data-unlocked="false" data-img="imagenes/25.jpg" style="--card-bg: linear-gradient(135deg, #831843, #18181b);">
+            <span class="show-lock">🔒</span>
+            <div class="show-content">
+              <div class="show-title">VEINTICINCO, VEINTIUNO</div>
+              <div class="show-sub">Bloqueado</div>
+            </div>
+          </button>
+
+          <button type="button" class="show-card" data-title="AMOR EN LA PUERTA DE AL LADO" data-unlocked="false" data-img="imagenes/puerta.jpg" style="--card-bg: linear-gradient(135deg, #065f46, #111827);">
+            <span class="show-lock">🔒</span>
+            <div class="show-content">
+              <div class="show-title">AMOR EN LA PUERTA DE AL LADO</div>
+              <div class="show-sub">Bloqueado</div>
+            </div>
+          </button>
+
+          <button type="button" class="show-card" data-title="PROPUESTA LABORAL" data-unlocked="false" data-img="imagenes/laboral.jpg" style="--card-bg: linear-gradient(135deg, #713f12, #18181b);">
+            <span class="show-lock">🔒</span>
+            <div class="show-content">
+              <div class="show-title">PROPUESTA LABORAL</div>
+              <div class="show-sub">Bloqueado</div>
+            </div>
+          </button>
+
+          <button type="button" class="show-card" data-title="MI ADORABLE DEMONIO" data-unlocked="false" data-img="imagenes/demonio.jpg" style="--card-bg: linear-gradient(135deg, #6b21a8, #09090b);">
+            <span class="show-lock">🔒</span>
+            <div class="show-content">
+              <div class="show-title">MI ADORABLE DEMONIO</div>
+              <div class="show-sub">Bloqueado</div>
+            </div>
+          </button>
+
+          <button type="button" class="show-card" data-title="GUARDIAN" data-unlocked="false" data-img="imagenes/goblin.jpg" style="--card-bg: linear-gradient(135deg, #334155, #09090b);">
+            <span class="show-lock">🔒</span>
+            <div class="show-content">
+              <div class="show-title">GUARDIAN </div>
+              <div class="show-sub">Bloqueado</div>
+            </div>
+          </button>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- PANTALLA 4: CATÁLOGO DE NUESTRA HISTORIA (18 CAPÍTULOS) -->
+  <div class="app-shell hidden" id="appShell">
+    <nav class="navbar">
+      <div class="nav-left">
+        <span class="logo">LOVEFLIX</span>
+        <span class="nav-tag">18 EPISODIOS</span>
+      </div>
+      <div class="nav-right">
+        <button id="backToBrowseBtn" class="btn-chip" type="button">← Series</button>
+        <button id="switchProfileBtn" class="btn-chip" type="button">👤 Perfiles</button>
+        <button id="oceanBtn" class="btn-chip" type="button">💜 Modo Borahae</button>
+        <button id="audioBtn" class="btn-chip" type="button">🎵 OST: Off</button>
+      </div>
+    </nav>
+
+    <audio id="ostAudio" src="ost.mp3" loop preload="none"></audio>
+
+    <header class="hero">
+      <div class="hero-backdrop"></div>
+      <div class="hero-content">
+        <div class="series-badge">
+          <span class="n-mark">L</span>
+          <span>SERIE ORIGINAL • NAVIDAD 2026</span>
+        </div>
+        <h1 class="hero-title">NUESTRA HISTORIA</h1>
+        <p class="hero-meta">
+          <span class="match">99% para ti</span>
+          <span>2026</span>
+          <span class="box-tag">18 Capítulos</span>
+          <span class="box-tag">4K</span>
+          <span class="box-tag">Borahae 💜</span>
+        </p>
+        <p class="hero-synopsis">
+          18 episodios llenos de fotos, videos, risas y recuerdos que armamos este año,
+          más una sección de vales especiales de Navidad.
+        </p>
+        <div class="hero-actions">
+          <button id="playHeroBtn" class="btn-primary" type="button">▶ Ver Capítulo 1</button>
+          <button id="jumpCouponsBtn" class="btn-secondary" type="button">🎁 Especiales / Vales</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="catalog">
+      <section class="row-section">
+        <div class="section-top">
+          <h2 class="row-title">Temporada 1 • 18 Capítulos</h2>
+          <span class="row-hint">Desliza o toca cualquier capítulo</span>
+        </div>
+        <div class="rail" id="episodesRail"></div>
+      </section>
+
+      <section class="row-section" id="specialsSection">
+        <h2 class="row-title">Especiales de Navidad (Vales Canjeables)</h2>
+        <div class="rail" id="specialsRail"></div>
+      </section>
+
+      <section class="row-section">
+        <h2 class="row-title">7 Razones (OST &amp; Detalles)</h2>
+        <div class="reasons-strip" id="reasonsStrip"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Hecho con cariño para ti • Navidad 2026 💜</p>
+    </footer>
+  </div>
+
+  <!-- Reproductor / Modal estilo Netflix -->
+  <div class="player-backdrop" id="playerBackdrop" aria-hidden="true">
+    <div class="player-shell" role="dialog" aria-modal="true">
+      <button class="player-close" id="playerClose" type="button" aria-label="Cerrar">✕</button>
+
+      <div class="player-stage" id="playerStage"></div>
+
+      <div class="player-info">
+        <div class="player-meta-row">
+          <span class="player-tag" id="playerTag">CAPÍTULO 01 / 18</span>
+          <span class="player-duration" id="playerDuration">24 min</span>
+        </div>
+        <h3 class="player-title" id="playerTitle">Título del capítulo</h3>
+        <p class="player-desc" id="playerDesc"></p>
+
+        <div class="player-controls">
+          <div class="player-nav">
+            <button class="btn-secondary" id="prevBtn" type="button">← Anterior</button>
+            <button class="btn-primary" id="redeemBtn" type="button" style="display: none;">Canjear vale</button>
+            <button class="btn-primary" id="nextBtn" type="button">Siguiente capítulo →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
